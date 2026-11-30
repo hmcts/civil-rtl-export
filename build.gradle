@@ -27,6 +27,15 @@ java {
 }
 
 sourceSets {
+  contractTest {
+    java {
+      compileClasspath += main.output
+      runtimeClasspath += main.output
+      srcDir file('src/contractTest/java')
+    }
+    resources.srcDir file('src/contractTest/resources')
+  }
+
   functionalTest {
     java {
       compileClasspath += main.output
@@ -56,6 +65,9 @@ sourceSets {
 }
 
 configurations {
+  contractTestImplementation.extendsFrom testImplementation
+  contractTestRuntimeOnly.extendsFrom runtimeOnly
+
   functionalTestImplementation.extendsFrom testImplementation
   functionalTestRuntimeOnly.extendsFrom runtimeOnly
 
@@ -106,6 +118,26 @@ task smoke(type: Test) {
   description = "Runs Smoke Tests"
   testClassesDirs = sourceSets.smokeTest.output.classesDirs
   classpath = sourceSets.smokeTest.runtimeClasspath
+}
+
+tasks.register('runProviderPactVerification', Test) {
+  description = 'Runs provider Pact verification tests'
+  group = 'Verification'
+
+  useJUnitPlatform()
+  testClassesDirs = sourceSets.contractTest.output.classesDirs
+  classpath = sourceSets.contractTest.runtimeClasspath
+  include 'uk/gov/hmcts/reform/civil/provider/**'
+
+  if (project.hasProperty('pact.verifier.publishResults')) {
+    systemProperty 'pact.verifier.publishResults', project.property('pact.verifier.publishResults')
+  }
+  if (project.hasProperty('pact.provider.version')) {
+    systemProperty 'pact.provider.version', project.property('pact.provider.version')
+  }
+  if (project.hasProperty('pact.provider.branch')) {
+    systemProperty 'pact.provider.branch', project.property('pact.provider.branch')
+  }
 }
 
 jacocoTestReport {
@@ -200,6 +232,9 @@ dependencies {
     exclude group: 'junit', module: 'junit'
     exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
   }
+
+  contractTestImplementation group: 'au.com.dius.pact.provider', name: 'junit5spring', version: '4.6.17'
+  contractTestImplementation group: 'au.com.dius.pact.provider', name: 'junit5', version: '4.6.17'
 }
 
 dependencyManagement {
