@@ -2,7 +2,6 @@ package uk.gov.hmcts.reform.civil.provider;
 
 import au.com.dius.pact.provider.junit5.PactVerificationContext;
 import au.com.dius.pact.provider.junit5.PactVerificationInvocationContextProvider;
-import au.com.dius.pact.provider.junitsupport.IgnoreNoPactsToVerify;
 import au.com.dius.pact.provider.junitsupport.Provider;
 import au.com.dius.pact.provider.junitsupport.loader.PactBroker;
 import au.com.dius.pact.provider.junitsupport.loader.PactBrokerConsumerVersionSelectors;
@@ -28,7 +27,6 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
     port = "${PACT_BROKER_PORT:80}",
     providerBranch = "${pact.provider.branch:master}"
 )
-@IgnoreNoPactsToVerify
 @ExtendWith(MockitoExtension.class)
 class RtlProviderContractTest {
 
@@ -40,6 +38,7 @@ class RtlProviderContractTest {
         return new SelectorBuilder()
             .matchingBranch()
             .mainBranch()
+            .latestTag("master")
             .deployedOrReleased();
     }
 
@@ -52,16 +51,12 @@ class RtlProviderContractTest {
 
         MockMvcTestTarget target = new MockMvcTestTarget();
         target.setMockMvc(mockMvc);
-        if (context != null) {
-            context.setTarget(target);
-        }
+        context.setTarget(target);
     }
 
     @TestTemplate
     @ExtendWith(PactVerificationInvocationContextProvider.class)
     void verifyPactInteractions(PactVerificationContext context) {
-        if (context != null) {
-            context.verifyInteraction();
-        }
+        context.verifyInteraction();
     }
 }
