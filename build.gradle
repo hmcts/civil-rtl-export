@@ -135,9 +135,8 @@ tasks.register('runProviderPactVerification', Test) {
   if (project.hasProperty('pact.provider.version')) {
     systemProperty 'pact.provider.version', project.property('pact.provider.version')
   }
-  if (project.hasProperty('pact.provider.branch')) {
-    systemProperty 'pact.provider.branch', project.property('pact.provider.branch')
-  }
+  systemProperty 'pact.provider.branch', project.findProperty('pact.provider.branch')
+    ?: System.getenv('PACT_BRANCH_NAME') ?: 'master'
 }
 
 jacocoTestReport {
