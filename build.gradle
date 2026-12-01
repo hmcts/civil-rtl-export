@@ -187,6 +187,7 @@ repositories {
 ext {
   log4JVersion = "2.26.1"
   springCloudVersion = "2025.0.0"
+  pactVersion = "4.7.7"
 }
 
 ext['snakeyaml.version'] = '2.0'
@@ -232,8 +233,8 @@ dependencies {
     exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
   }
 
-  contractTestImplementation group: 'au.com.dius.pact.provider', name: 'junit5spring', version: '4.6.17'
-  contractTestImplementation group: 'au.com.dius.pact.provider', name: 'junit5', version: '4.6.17'
+  contractTestImplementation group: 'au.com.dius.pact.provider', name: 'junit5spring', version: pactVersion
+  contractTestImplementation group: 'au.com.dius.pact.provider', name: 'junit5', version: pactVersion
 }
 
 dependencyManagement {
