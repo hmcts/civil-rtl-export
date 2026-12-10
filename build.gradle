@@ -186,7 +186,7 @@ repositories {
 
 ext {
   log4JVersion = "2.26.1"
-  springCloudVersion = "2025.0.0"
+  springCloudVersion = "2025.1.5"
   pactVersion = "4.7.7"
 }
 
