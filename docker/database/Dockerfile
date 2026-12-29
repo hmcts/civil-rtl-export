@@ -1,4 +1,4 @@
-FROM postgres:15
+FROM postgres:19
 USER postgres
 
 COPY init-db.sh /docker-entrypoint-initdb.d
